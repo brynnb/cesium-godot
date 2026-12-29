@@ -76,6 +76,7 @@ func _check_provider_configuration_api() -> bool:
 	google.api_key = "must-not-appear-in-diagnostics"
 	google.map_type = CesiumGoogleMapTilesRasterOverlay.Roadmap
 	google.image_format = CesiumGoogleMapTilesRasterOverlay.Png
+	# Changing tile resolution must leave the node's nonuniform 3D scale intact.
 	google.scale = Vector3(2.0, 3.0, 4.0)
 	google.map_tile_scale = CesiumGoogleMapTilesRasterOverlay.Scale4x
 	google.layer_types = 255

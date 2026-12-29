@@ -205,6 +205,7 @@ void CesiumTileDebugState::_bind_methods() {
 	CESIUM_READ_ONLY_PROPERTY(Variant::STRING, refine_mode_name);
 	CESIUM_READ_ONLY_PROPERTY(Variant::FLOAT, geometric_error);
 	CESIUM_READ_ONLY_PROPERTY(Variant::INT, child_count);
+	// Keep the property name. The macro would infer get_reference_count(), which belongs to RefCounted.
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "reference_count", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_tile_reference_count");
 	CESIUM_READ_ONLY_PROPERTY(Variant::BOOL, needs_worker_thread_loading);
 	CESIUM_READ_ONLY_PROPERTY(Variant::BOOL, needs_main_thread_loading);
