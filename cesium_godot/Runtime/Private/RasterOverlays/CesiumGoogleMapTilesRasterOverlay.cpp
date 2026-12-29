@@ -89,14 +89,14 @@ int32_t CesiumGoogleMapTilesRasterOverlay::get_image_format() const {
 	return static_cast<int32_t>(this->m_imageFormat);
 }
 
-void CesiumGoogleMapTilesRasterOverlay::set_scale(int32_t value) {
+void CesiumGoogleMapTilesRasterOverlay::set_map_tile_scale(int32_t value) {
 	const Scale bounded = static_cast<Scale>(std::clamp(value, 0, 2));
 	if (this->m_scale == bounded) return;
 	this->m_scale = bounded;
 	this->refresh();
 }
 
-int32_t CesiumGoogleMapTilesRasterOverlay::get_scale() const {
+int32_t CesiumGoogleMapTilesRasterOverlay::get_map_tile_scale() const {
 	return static_cast<int32_t>(this->m_scale);
 }
 
@@ -267,9 +267,9 @@ void CesiumGoogleMapTilesRasterOverlay::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_image_format"), &CesiumGoogleMapTilesRasterOverlay::get_image_format);
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "image_format", PROPERTY_HINT_ENUM, "Automatic,PNG,JPEG"), "set_image_format", "get_image_format");
 
-	ClassDB::bind_method(D_METHOD("set_scale", "value"), &CesiumGoogleMapTilesRasterOverlay::set_scale);
-	ClassDB::bind_method(D_METHOD("get_scale"), &CesiumGoogleMapTilesRasterOverlay::get_scale);
-	ADD_PROPERTY(PropertyInfo(Variant::INT, "scale", PROPERTY_HINT_ENUM, "1x,2x,4x"), "set_scale", "get_scale");
+	ClassDB::bind_method(D_METHOD("set_map_tile_scale", "value"), &CesiumGoogleMapTilesRasterOverlay::set_map_tile_scale);
+	ClassDB::bind_method(D_METHOD("get_map_tile_scale"), &CesiumGoogleMapTilesRasterOverlay::get_map_tile_scale);
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "map_tile_scale", PROPERTY_HINT_ENUM, "1x,2x,4x"), "set_map_tile_scale", "get_map_tile_scale");
 
 	ClassDB::bind_method(D_METHOD("set_high_dpi", "value"), &CesiumGoogleMapTilesRasterOverlay::set_high_dpi);
 	ClassDB::bind_method(D_METHOD("get_high_dpi"), &CesiumGoogleMapTilesRasterOverlay::get_high_dpi);

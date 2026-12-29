@@ -96,7 +96,7 @@ func on_existing_token_check(checked: bool) -> void:
 	self.new_token_check.button_pressed = false
 	self.specific_token_check.button_pressed = false
 	self.current_token_usage = TokenPanelData.TokenUsageType.Existing
-	if self.ion_session == null or not self.ion_session.is_connected:
+	if self.ion_session == null or not self.ion_session.ion_connected:
 		push_error("Sign in to Cesium ion before listing account tokens")
 		return
 	self.ion_session.request_tokens()
@@ -143,7 +143,7 @@ func apply_or_create_token() -> void:
 
 
 func create_new_token() -> String:
-	if self.ion_session == null or not self.ion_session.is_connected:
+	if self.ion_session == null or not self.ion_session.ion_connected:
 		push_error("Sign in to Cesium ion before creating an account token")
 		return ""
 	var scopes := PackedStringArray([

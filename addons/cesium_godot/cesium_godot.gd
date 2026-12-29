@@ -172,7 +172,7 @@ func set_session_buttons_enabled(enabled: bool) -> void:
 func _process(delta: float) -> void:
 	if self.ion_session == null:
 		return
-	self.set_session_buttons_enabled(self.ion_session.is_connected)
+	self.set_session_buttons_enabled(self.ion_session.ion_connected)
 
 # All of the buttons that become available once the user logs in
 func get_utility_buttons() -> Array[Button]:
@@ -210,9 +210,9 @@ func on_sign_out_pressed():
 func _on_ion_session_state_changed(_state: int) -> void:
 	if self.ion_session == null:
 		return
-	self.toggle_connected(self.ion_session.is_connected)
-	self.set_session_buttons_enabled(self.ion_session.is_connected)
-	if self.ion_session.is_connected:
+	self.toggle_connected(self.ion_session.ion_connected)
+	self.set_session_buttons_enabled(self.ion_session.ion_connected)
+	if self.ion_session.ion_connected:
 		self.add_ion_buttons()
 
 func _on_ion_authorization_failed(message: String) -> void:
@@ -231,7 +231,7 @@ func create_orbit_camera():
 	scene_actions.setup_scene(load("res://addons/cesium_godot/scripts/camera_controllers/CesiumOrbitCamera.gd"))
 
 func fetch_ion_asset_list():
-	if self.ion_session == null or not self.ion_session.is_connected:
+	if self.ion_session == null or not self.ion_session.ion_connected:
 		return null
 	self.ion_session.request_assets()
 	var completion: Array = await self.ion_session.operation_completed

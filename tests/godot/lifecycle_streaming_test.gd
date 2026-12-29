@@ -636,6 +636,9 @@ func _check_debug_tile_states() -> bool:
 		if state == null:
 			_fail("Debug capture returned a non-CesiumTileDebugState value")
 			return false
+		if state.reference_count != state.to_dictionary().reference_count or state.get_reference_count() < 1:
+			_fail("Tile reference count conflicted with RefCounted")
+			return false
 		if state.selection_role == CesiumTileDebugState.ROLE_SELECTED:
 			selected = state
 	if (

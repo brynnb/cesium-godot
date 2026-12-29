@@ -49,8 +49,8 @@ public:
 	const String& get_region() const;
 	void set_image_format(int32_t value);
 	int32_t get_image_format() const;
-	void set_scale(int32_t value);
-	int32_t get_scale() const;
+	void set_map_tile_scale(int32_t value);
+	int32_t get_map_tile_scale() const;
 	void set_high_dpi(bool value);
 	bool get_high_dpi() const;
 	void set_layer_types(int32_t value);

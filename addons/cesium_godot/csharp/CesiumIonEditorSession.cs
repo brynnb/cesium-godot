@@ -33,7 +33,7 @@ public class CesiumIonEditorSession
 	public class PropertyName : Node.PropertyName
 	{
 		public static readonly StringName State = "state";
-		public static readonly StringName IsConnected = "is_connected";
+		public static readonly StringName IonConnected = "ion_connected";
 		public static readonly StringName IsConnecting = "is_connecting";
 		public static readonly StringName ErrorMessage = "error_message";
 		public static readonly StringName ProfileName = "profile_name";
@@ -111,9 +111,9 @@ public class CesiumIonEditorSession
 		get => (int)_object.Get(PropertyName.State);
 	}
 
-	public bool IsConnected
+	public bool IonConnected
 	{
-		get => (bool)_object.Get(PropertyName.IsConnected);
+		get => (bool)_object.Get(PropertyName.IonConnected);
 	}
 
 	public bool IsConnecting

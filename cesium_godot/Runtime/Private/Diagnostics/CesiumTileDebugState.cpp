@@ -54,7 +54,7 @@ String CesiumTileDebugState::get_refine_mode_name() const {
 
 double CesiumTileDebugState::get_geometric_error() const { return this->m_geometricError; }
 int32_t CesiumTileDebugState::get_child_count() const { return this->m_childCount; }
-int32_t CesiumTileDebugState::get_reference_count() const { return this->m_referenceCount; }
+int32_t CesiumTileDebugState::get_tile_reference_count() const { return this->m_referenceCount; }
 bool CesiumTileDebugState::get_needs_worker_thread_loading() const { return this->m_needsWorkerThreadLoading; }
 bool CesiumTileDebugState::get_needs_main_thread_loading() const { return this->m_needsMainThreadLoading; }
 bool CesiumTileDebugState::get_renderable() const { return this->m_renderable; }
@@ -160,7 +160,7 @@ void CesiumTileDebugState::_bind_methods() {
 	CESIUM_BIND_GETTER(refine_mode_name);
 	CESIUM_BIND_GETTER(geometric_error);
 	CESIUM_BIND_GETTER(child_count);
-	CESIUM_BIND_GETTER(reference_count);
+	CESIUM_BIND_GETTER(tile_reference_count);
 	CESIUM_BIND_GETTER(needs_worker_thread_loading);
 	CESIUM_BIND_GETTER(needs_main_thread_loading);
 	CESIUM_BIND_GETTER(renderable);
@@ -205,7 +205,7 @@ void CesiumTileDebugState::_bind_methods() {
 	CESIUM_READ_ONLY_PROPERTY(Variant::STRING, refine_mode_name);
 	CESIUM_READ_ONLY_PROPERTY(Variant::FLOAT, geometric_error);
 	CESIUM_READ_ONLY_PROPERTY(Variant::INT, child_count);
-	CESIUM_READ_ONLY_PROPERTY(Variant::INT, reference_count);
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "reference_count", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_tile_reference_count");
 	CESIUM_READ_ONLY_PROPERTY(Variant::BOOL, needs_worker_thread_loading);
 	CESIUM_READ_ONLY_PROPERTY(Variant::BOOL, needs_main_thread_loading);
 	CESIUM_READ_ONLY_PROPERTY(Variant::BOOL, renderable);

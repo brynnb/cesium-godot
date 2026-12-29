@@ -708,7 +708,7 @@ void CesiumIonEditorSession::_bind_methods() {
 	ADD_SIGNAL(MethodInfo("request_failed", PropertyInfo(Variant::STRING, "operation"), PropertyInfo(Variant::STRING, "message")));
 	ADD_SIGNAL(MethodInfo("operation_completed", PropertyInfo(Variant::STRING, "operation"), PropertyInfo(Variant::BOOL, "success"), PropertyInfo(Variant::NIL, "payload"), PropertyInfo(Variant::STRING, "error")));
 	ADD_PROPERTY(PropertyInfo(Variant::INT, "state", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_state");
-	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_connected", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_is_connected");
+	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "ion_connected", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_is_connected");
 	ADD_PROPERTY(PropertyInfo(Variant::BOOL, "is_connecting", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_is_connecting");
 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "error_message", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_error_message");
 	ADD_PROPERTY(PropertyInfo(Variant::STRING, "profile_name", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_profile_name");
