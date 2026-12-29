@@ -14,6 +14,9 @@ func _run() -> void:
 		_fail("CesiumIonEditorSession could not be constructed")
 		return
 	root.add_child(session)
+	if session.get("ion_connected") != false or session.is_connected("connected", _run):
+		_fail("The ion connection flag must coexist with Object.is_connected()")
+		return
 	if session.has_method("get_session_access_token"):
 		_fail("Editor account bearer token is exposed through ClassDB")
 		return

@@ -75,6 +75,7 @@ public class CesiumTileDebugState
 		public static readonly StringName GetRefineModeName = "get_refine_mode_name";
 		public static readonly StringName GetGeometricError = "get_geometric_error";
 		public static readonly StringName GetChildCount = "get_child_count";
+		public static readonly StringName GetTileReferenceCount = "get_tile_reference_count";
 		public static readonly StringName GetNeedsWorkerThreadLoading = "get_needs_worker_thread_loading";
 		public static readonly StringName GetNeedsMainThreadLoading = "get_needs_main_thread_loading";
 		public static readonly StringName GetRenderable = "get_renderable";
@@ -326,9 +327,9 @@ public class CesiumTileDebugState
 		return (int)_object.Call(MethodName.GetChildCount);
 	}
 
-	public int GetReferenceCount()
+	public int GetTileReferenceCount()
 	{
-		return (int)_object.Call(MethodName.GetReferenceCount);
+		return (int)_object.Call(MethodName.GetTileReferenceCount);
 	}
 
 	public bool GetNeedsWorkerThreadLoading()

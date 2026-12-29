@@ -76,7 +76,9 @@ func _check_provider_configuration_api() -> bool:
 	google.api_key = "must-not-appear-in-diagnostics"
 	google.map_type = CesiumGoogleMapTilesRasterOverlay.Roadmap
 	google.image_format = CesiumGoogleMapTilesRasterOverlay.Png
-	google.scale = CesiumGoogleMapTilesRasterOverlay.Scale4x
+	# Changing tile resolution must leave the node's nonuniform 3D scale intact.
+	google.scale = Vector3(2.0, 3.0, 4.0)
+	google.map_tile_scale = CesiumGoogleMapTilesRasterOverlay.Scale4x
 	google.layer_types = 255
 	google.styles = PackedStringArray(['{"featureType":"road"}'])
 	var google_config: Dictionary = google.get_configuration()
@@ -84,6 +86,7 @@ func _check_provider_configuration_api() -> bool:
 		google.get_provider_type() != "google_map_tiles" or
 		google.layer_types != 7 or
 		google_config.map_type_name != "roadmap" or
+		google.scale != Vector3(2.0, 3.0, 4.0) or
 		google_config.scale_name != "scaleFactor4x" or
 		google_config.style_count != 1 or
 		google_config.api_key_configured != true or
@@ -331,7 +334,7 @@ func _check_commercial_provider_lifecycle() -> bool:
 	google.language = "fr-FR"
 	google.region = "CA"
 	google.image_format = CesiumGoogleMapTilesRasterOverlay.Png
-	google.scale = CesiumGoogleMapTilesRasterOverlay.Scale2x
+	google.map_tile_scale = CesiumGoogleMapTilesRasterOverlay.Scale2x
 	google.high_dpi = true
 	google.layer_types = (
 		CesiumGoogleMapTilesRasterOverlay.LayerRoadmap |

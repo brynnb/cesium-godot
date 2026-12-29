@@ -31,7 +31,7 @@ public class CesiumGoogleMapTilesRasterOverlay : CesiumRasterOverlay
 		public static readonly StringName Language = "language";
 		public static readonly StringName Region = "region";
 		public static readonly StringName ImageFormat = "image_format";
-		public static new readonly StringName Scale = "scale";
+		public static readonly StringName MapTileScale = "map_tile_scale";
 		public static readonly StringName HighDpi = "high_dpi";
 		public static readonly StringName LayerTypes = "layer_types";
 		public static readonly StringName Styles = "styles";
@@ -52,6 +52,8 @@ public class CesiumGoogleMapTilesRasterOverlay : CesiumRasterOverlay
 		public static readonly StringName GetRegion = "get_region";
 		public static readonly StringName SetImageFormat = "set_image_format";
 		public static readonly StringName GetImageFormat = "get_image_format";
+		public static readonly StringName SetMapTileScale = "set_map_tile_scale";
+		public static readonly StringName GetMapTileScale = "get_map_tile_scale";
 		public static readonly StringName SetHighDpi = "set_high_dpi";
 		public static readonly StringName GetHighDpi = "get_high_dpi";
 		public static readonly StringName SetLayerTypes = "set_layer_types";
@@ -136,10 +138,10 @@ public class CesiumGoogleMapTilesRasterOverlay : CesiumRasterOverlay
 		set => _object.Set(PropertyName.ImageFormat, value);
 	}
 
-	public int Scale
+	public int MapTileScale
 	{
-		get => (int)_object.Get(PropertyName.Scale);
-		set => _object.Set(PropertyName.Scale, value);
+		get => (int)_object.Get(PropertyName.MapTileScale);
+		set => _object.Set(PropertyName.MapTileScale, value);
 	}
 
 	public bool HighDpi
@@ -231,14 +233,14 @@ public class CesiumGoogleMapTilesRasterOverlay : CesiumRasterOverlay
 		return (int)_object.Call(MethodName.GetImageFormat);
 	}
 
-	public void SetScale(int @value)
+	public void SetMapTileScale(int @value)
 	{
-		_object.Call(MethodName.SetScale, @value);
+		_object.Call(MethodName.SetMapTileScale, @value);
 	}
 
-	public int GetScale()
+	public int GetMapTileScale()
 	{
-		return (int)_object.Call(MethodName.GetScale);
+		return (int)_object.Call(MethodName.GetMapTileScale);
 	}
 
 	public void SetHighDpi(bool @value)

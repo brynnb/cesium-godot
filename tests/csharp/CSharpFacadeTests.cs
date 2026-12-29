@@ -102,9 +102,9 @@ internal static class CSharpFacadeTests
         );
 
         var overlay = new CesiumGoogleMapTilesRasterOverlay();
-        overlay.Scale = (int)CesiumGoogleMapTilesRasterOverlay.ScaleEnum.Value2x;
+        overlay.MapTileScale = (int)CesiumGoogleMapTilesRasterOverlay.ScaleEnum.Value2x;
         Require(
-            overlay.Scale == (int)CesiumGoogleMapTilesRasterOverlay.ScaleEnum.Value2x,
+            overlay.MapTileScale == (int)CesiumGoogleMapTilesRasterOverlay.ScaleEnum.Value2x,
             "numeric enum binding did not round-trip"
         );
         style.FeatureSource = (int)CesiumMetadataStyle.FeatureSourceEnum.InstanceFeatures;

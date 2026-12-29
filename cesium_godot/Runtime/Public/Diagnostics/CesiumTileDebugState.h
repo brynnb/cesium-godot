@@ -72,7 +72,7 @@ public:
 	String get_refine_mode_name() const;
 	double get_geometric_error() const;
 	int32_t get_child_count() const;
-	int32_t get_reference_count() const;
+	int32_t get_tile_reference_count() const;
 	bool get_needs_worker_thread_loading() const;
 	bool get_needs_main_thread_loading() const;
 	bool get_renderable() const;

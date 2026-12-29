@@ -23,7 +23,7 @@ func _run() -> void:
 	)
 	add_child(session)
 	session.connect_to_ion()
-	if not await _wait_for(func(): return session.is_connected):
+	if not await _wait_for(func(): return session.ion_connected):
 		_fail("OAuth connection timed out: %s" % session.error_message)
 		return
 	if session.profile_name != "fixture-user":
@@ -53,7 +53,7 @@ func _run() -> void:
 		resumed.api_url = fixture_url
 		resumed.server_url = fixture_url
 		add_child(resumed)
-		if not await _wait_for(func(): return resumed.is_connected):
+		if not await _wait_for(func(): return resumed.ion_connected):
 			_fail(
 				"The OS-vault session did not resume: state=%s available=%s error=%s storage_error=%s"
 				% [resumed.state, resumed.secure_storage_available, resumed.error_message, resumed.secure_storage_error]
@@ -63,7 +63,7 @@ func _run() -> void:
 			_fail("The resumed OS-vault session returned the wrong profile")
 			return
 		resumed.sign_out()
-		if resumed.is_connected or resumed.state != CesiumIonEditorSession.Disconnected:
+		if resumed.ion_connected or resumed.state != CesiumIonEditorSession.Disconnected:
 			_fail("Sign-out did not clear the resumed editor session")
 			return
 		resumed.free()
